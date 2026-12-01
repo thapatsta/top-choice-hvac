@@ -4,17 +4,20 @@
 // source page listed on the program. Never add an amount you haven't read on
 // the program's own page.
 //
-// Sources read on 2026-11-07:
+// Sources read on 2026-12-01 (Toronto and Save on Energy EAP pages could not be
+// fetched on this pass; their entries were last read 2026-11-07):
 //  - Home Renovation Savings heat pump page + Heat Pump Stream Requirements
 //    (homerenovationsavings.ca, version dated May 2025)
 //  - Save on Energy Energy Affordability Program FAQs (saveonenergy.ca)
 //  - City of Toronto Home Energy Loan Program page (toronto.ca)
 //  - Natural Resources Canada Greener Homes pages (natural-resources.canada.ca)
+//  - Canada.ca National Heat Pump Rebate pages (modified 2026-11-20):
+//    one-million-home-energy-retrofits.html and its supplemental-eligibility page
 
 import { formatCAD } from "@/lib/format";
 import type { FAQ } from "@/data/faqs";
 
-export const REBATES_VERIFIED = "November 7, 2026";
+export const REBATES_VERIFIED = "December 1, 2026";
 
 /**
  * Real count of rebate applications Top Choice has handled, from the owner
@@ -120,16 +123,18 @@ export const rebatePrograms: RebateProgram[] = [
     status: "announced",
     amount: "$2,000 to $10,000 announced",
     summary:
-      "Announced October 8, 2026: $2,000 for most households and up to $10,000 for below-median-income households. It is not open yet and the details haven't been published. The City of Toronto says it expects a launch in early 2027, and that eligible heat pumps installed on or after November 1, 2026 may qualify. Treat that as unconfirmed until the program rules are out.",
-    whoFor: "Not defined yet. The income threshold hasn't been published.",
+      "Announced October 8, 2026: $2,000 for above-median-income households and up to $10,000 (not more than the installed cost) for households at or below the median. The application portal is expected to open in early 2027 and the rules are still subject to change. Heat pumps installed on or after November 1, 2026 may qualify for a retroactive rebate once it launches; earlier installs don't. No payments are made until then.",
+    whoFor:
+      "Homeowners with an eligible heat pump on the program's product list that can heat the whole home. The higher amount needs after-tax household income at or below the median, which for Ontario is $46,981 (1 person), $92,884 (2), $119,850 (3), $146,217 (4) or $158,202 (5 or more). Homes that already got a Greener Homes Grant or Oil to Heat Pump Affordability Program heat pump aren't eligible. How it combines with Ontario's rebate hasn't been published.",
     howToGet: [
-      "Nothing to apply for today.",
-      "Keep your invoices and the install date from any heat pump installed this winter.",
-      "We'll check the official rules the day they're published.",
+      "Nothing to apply for today. The portal isn't open.",
+      "Keep your invoices, proof of payment, and the install date and AHRI number for any heat pump installed from November 1, 2026.",
+      "At launch the homeowner applies online. Contractors can't apply for you.",
+      "We'll check the official rules the day the portal opens.",
     ],
-    sourceLabel: "Natural Resources Canada",
+    sourceLabel: "Canada.ca",
     sourceUrl:
-      "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative",
+      "https://www.canada.ca/en/environment-climate-change/campaigns/one-million-home-energy-retrofits/supplemental-eligibility-program-details.html",
   },
   {
     id: "cghg",
@@ -357,7 +362,7 @@ export function getFinderResult(a: FinderAnswers): FinderResult {
     label: "National Heat Pump Rebate (announced, not open)",
     amount: "$2,000 to $10,000",
     detail:
-      "Announced October 8, 2026. The launch date, income threshold and how it combines with Ontario's rebate haven't been published, so it isn't counted in your total.",
+      "Announced October 8, 2026. The portal is expected to open in early 2027, and installs from November 1, 2026 may qualify. Canada hasn't said how it combines with Ontario's rebate, so it isn't counted in your total.",
   });
   const il = incomeLine();
   if (il) lines.push(il);
@@ -411,7 +416,7 @@ export const rebateFaqs: FAQ[] = [
   {
     question: "What about the new federal heat pump rebate?",
     answer:
-      "It was announced on October 8, 2026: $2,000 for most households and up to $10,000 for below-median-income households. It isn't open yet and the rules haven't been published, including the income cut-off and whether this fall's installs will count. We'll update this page when the details are official.",
+      "It was announced on October 8, 2026: $2,000 for above-median-income households and up to $10,000 for households at or below the median. It isn't open yet. Canada.ca says the online portal is expected to open in early 2027, and that heat pumps installed on or after November 1, 2026 may qualify once it does. Canada hasn't yet said how it combines with Ontario's Home Renovation Savings rebate, so we don't count it in your total. Keep your invoices and proof of payment.",
   },
   {
     question: "I have a lower income. Can I get a free heat pump?",
