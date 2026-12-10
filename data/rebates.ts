@@ -226,6 +226,11 @@ export function heatPumpRebate(heat: HeatSource, tons: number): number {
   return Math.min(Math.round(tons * perTon), cap);
 }
 
+/** Bar length for a heating fuel, as a share of the largest cap (0 to 1). */
+export function heatPumpBarShare(heat: HeatSource): number {
+  return heatPumpRate(heat).cap / NON_GAS_RATE.cap;
+}
+
 export type LineKind = "open" | "announced" | "info";
 
 export interface ResultLine {
@@ -365,7 +370,10 @@ export function getFinderResult(a: FinderAnswers): FinderResult {
 
   return {
     verdict: "stack",
-    headline: "You likely qualify for a heat pump rebate.",
+    headline:
+      a.home === "rent"
+        ? "Your landlord would need to apply for the heat pump rebate."
+        : "You likely qualify for a heat pump rebate.",
     lead: "Here's what's open for a home like yours. The number is the program's own formula, not a guess. We confirm the final amount at your free assessment.",
     showCalculator: true,
     lines,
