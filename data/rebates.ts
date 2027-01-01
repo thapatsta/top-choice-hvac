@@ -10,6 +10,12 @@
 //  - Save on Energy Energy Affordability Program FAQs (saveonenergy.ca)
 //  - City of Toronto Home Energy Loan Program page (toronto.ca)
 //  - Natural Resources Canada Greener Homes pages (natural-resources.canada.ca)
+//
+// Partial re-check on 2027-01-01 (REBATES_VERIFIED deliberately NOT bumped):
+// only the federal National Heat Pump Rebate was re-read, from the two
+// canada.ca program pages listed on its entry below (page dates 2026-12-29 and
+// 2026-12-23). The HRS, Save on Energy and City of Toronto pages could not be
+// fetched in that run, so their figures are still the 2026-11-07 ones.
 
 import { formatCAD } from "@/lib/format";
 import type { FAQ } from "@/data/faqs";
@@ -99,7 +105,7 @@ export const rebatePrograms: RebateProgram[] = [
     status: "open",
     amount: "Loans up to $125,000",
     summary:
-      "A low fixed-rate loan, repaid through your property tax bill. It covers heat pumps, high-efficiency furnaces and air conditioners, and more. Rates run from 3.83% (5 years) to 5.12% (20 years) through December 31, 2026.",
+      "A low fixed-rate loan, repaid through your property tax bill. It covers heat pumps, high-efficiency furnaces and air conditioners, and more. The rates we last confirmed, 3.83% (5 years) to 5.12% (20 years), were valid through December 31, 2026, so check the City's page for the current rates.",
     whoFor:
       "Owners of eligible low-rise homes in Toronto (postal codes starting with M), which includes Etobicoke. Other cities may run their own programs. Ask us.",
     howToGet: [
@@ -120,16 +126,18 @@ export const rebatePrograms: RebateProgram[] = [
     status: "announced",
     amount: "$2,000 to $10,000 announced",
     summary:
-      "Announced October 8, 2026: $2,000 for most households and up to $10,000 for below-median-income households. It is not open yet and the details haven't been published. The City of Toronto says it expects a launch in early 2027, and that eligible heat pumps installed on or after November 1, 2026 may qualify. Treat that as unconfirmed until the program rules are out.",
-    whoFor: "Not defined yet. The income threshold hasn't been published.",
+      "Announced October 8, 2026: $2,000 for above-median-income households and up to $10,000 (not more than the installed cost) for households at or below the median after-tax income for their province and household size. The online portal is not open yet: the program says it expects to open in early 2027. Heat pumps installed on or after November 1, 2026 may be eligible once it launches, if all requirements are met. The program says its criteria are still being finalized and may change.",
+    whoFor:
+      "Homeowners (it need not be your main home) with a heat pump on the program's eligible product list, installed by an HVAC contractor, that heats the whole home. One rebate per household. Not available where Greener Homes Grant or Oil to Heat Pump funding was already given for a heat pump at that address. For the higher amount, Ontario's after-tax household income limits are $46,981 (1 person), $92,884 (2), $119,850 (3), $146,217 (4) and $158,202 (5 or more). Whether it can be combined with Ontario's Home Renovation Savings hasn't been confirmed.",
     howToGet: [
-      "Nothing to apply for today.",
-      "Keep your invoices and the install date from any heat pump installed this winter.",
-      "We'll check the official rules the day they're published.",
+      "Nothing to apply for today. The portal isn't open, and the homeowner applies directly (contractors can't apply for you).",
+      "If you install before it opens, keep your invoice, the heat pump's AHRI number and the install date. Receipts must be submitted within 6 months of installation. Installs before November 1, 2026 don't count.",
+      "Watch for scams: the government says it doesn't go door to door or phone about this rebate.",
+      "We'll re-check the official page when the portal opens, including whether it combines with Home Renovation Savings.",
     ],
-    sourceLabel: "Natural Resources Canada",
+    sourceLabel: "canada.ca (Environment and Climate Change Canada)",
     sourceUrl:
-      "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative",
+      "https://www.canada.ca/en/environment-climate-change/campaigns/one-million-home-energy-retrofits/supplemental-eligibility-program-details.html",
   },
   {
     id: "cghg",
@@ -357,7 +365,7 @@ export function getFinderResult(a: FinderAnswers): FinderResult {
     label: "National Heat Pump Rebate (announced, not open)",
     amount: "$2,000 to $10,000",
     detail:
-      "Announced October 8, 2026. The launch date, income threshold and how it combines with Ontario's rebate haven't been published, so it isn't counted in your total.",
+      "Announced October 8, 2026, with the portal expected to open in early 2027. The federal program hasn't confirmed how it combines with Ontario's rebate, so it isn't counted in your total.",
   });
   const il = incomeLine();
   if (il) lines.push(il);
@@ -411,7 +419,7 @@ export const rebateFaqs: FAQ[] = [
   {
     question: "What about the new federal heat pump rebate?",
     answer:
-      "It was announced on October 8, 2026: $2,000 for most households and up to $10,000 for below-median-income households. It isn't open yet and the rules haven't been published, including the income cut-off and whether this fall's installs will count. We'll update this page when the details are official.",
+      "It was announced on October 8, 2026: $2,000 for above-median-income households and up to $10,000 for households at or below the median after-tax income for their province and household size. The portal isn't open yet (the program says early 2027). Heat pumps installed on or after November 1, 2026 may be eligible once it launches. The program hasn't said whether it combines with Ontario's Home Renovation Savings, and it says its criteria may still change. We'll update this page when the portal opens.",
   },
   {
     question: "I have a lower income. Can I get a free heat pump?",
